@@ -1,0 +1,181 @@
+{
+  "devices": [
+    {
+      "id": "bus-old",
+      "wire": "udp",
+      "boot": 4,
+      "retained": 4,
+      "requests": 1
+    },
+    {
+      "id": "digital",
+      "wire": "binary",
+      "boot": 11,
+      "retained": 5,
+      "requests": 2
+    },
+    {
+      "id": "ear-cabinet",
+      "wire": "line",
+      "boot": 9,
+      "retained": 6,
+      "requests": 3
+    },
+    {
+      "id": "playback",
+      "wire": "binary",
+      "boot": 8,
+      "retained": 4,
+      "requests": 1
+    },
+    {
+      "id": "coach",
+      "wire": "line",
+      "boot": 7,
+      "retained": 5,
+      "requests": 2
+    }
+  ],
+  "parameters": {
+    "programs": {
+      "current": "p-dig",
+      "next": "p-serve"
+    },
+    "slots": {
+      "backupFree": 1,
+      "windowEnd": 1450,
+      "directedUnits": 4
+    },
+    "policy": {
+      "sameActionMaxDelayMs": 400,
+      "slowNeedsAll": true
+    },
+    "requests": {
+      "at": 930,
+      "households": 3,
+      "nextStart": 1280,
+      "nextLatest": 1700
+    },
+    "audio": {
+      "freq": 16000,
+      "seqMod": 65536,
+      "legacyGroup": 3
+    }
+  },
+  "events": [
+    {
+      "at": 11,
+      "device": "coach",
+      "kind": "action",
+      "body": {
+        "station": "crop-1",
+        "program": "p-dig",
+        "name": "pick",
+        "startTick": 100,
+        "endTick": 360
+      }
+    },
+    {
+      "at": 20,
+      "device": "bus-old",
+      "kind": "audio",
+      "body": {
+        "sender": "L1",
+        "boot": 4,
+        "program": "p-dig",
+        "variant": "dialect",
+        "seq": 65535,
+        "duration": 120,
+        "codec": "pcm16",
+        "data": "AQIDBA=="
+      }
+    },
+    {
+      "at": 32,
+      "device": "digital",
+      "kind": "audio",
+      "body": {
+        "sender": "L2",
+        "boot": 11,
+        "program": "p-dig",
+        "variant": "slow",
+        "seq": 51,
+        "duration": 120,
+        "codec": "pcm16",
+        "data": "AQICBA=="
+      }
+    },
+    {
+      "at": 41,
+      "device": "ear-cabinet",
+      "kind": "ear",
+      "body": {
+        "subscriber": "group-3",
+        "program": "p-dig",
+        "variant": "slow",
+        "boot": 9,
+        "locked": false,
+        "played": 8200,
+        "buffer": [
+          8200,
+          8900
+        ]
+      }
+    },
+    {
+      "at": 65,
+      "device": "playback",
+      "kind": "relay",
+      "body": {
+        "bank": "A",
+        "spare": 1,
+        "channel": "8",
+        "mode": "reserve"
+      }
+    },
+    {
+      "at": 78,
+      "device": "digital",
+      "kind": "audio",
+      "body": {
+        "sender": "L2",
+        "boot": 11,
+        "program": "p-dig",
+        "variant": "slow",
+        "seq": 53,
+        "duration": 120,
+        "codec": "pcm16",
+        "data": "AQUDCA=="
+      }
+    },
+    {
+      "at": 90,
+      "device": "ear-cabinet",
+      "kind": "ear",
+      "body": {
+        "subscriber": "group-3",
+        "program": "p-dig",
+        "variant": "slow",
+        "boot": 9,
+        "locked": true,
+        "played": 8900,
+        "buffer": [
+          8900,
+          10500
+        ]
+      }
+    },
+    {
+      "at": 105,
+      "device": "coach",
+      "kind": "action",
+      "body": {
+        "station": "crop-1",
+        "program": "p-dig",
+        "name": "box",
+        "startTick": 365,
+        "endTick": 720
+      }
+    }
+  ]
+}
