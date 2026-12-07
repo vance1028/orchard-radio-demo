@@ -7,6 +7,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "equipment": "node tools/equipment.mjs"
+    "equipment": "node tools/equipment.mjs",
+    "session": "node tools/run-session.mjs"
   }
 }

@@ -1,0 +1,190 @@
+{
+  "devices": [
+    {
+      "id": "bus-old",
+      "wire": "udp",
+      "boot": 4,
+      "retained": 4,
+      "requests": 1
+    },
+    {
+      "id": "digital",
+      "wire": "binary",
+      "boot": 11,
+      "retained": 5,
+      "requests": 2
+    },
+    {
+      "id": "ear-cabinet",
+      "wire": "line",
+      "boot": 9,
+      "retained": 6,
+      "requests": 3
+    },
+    {
+      "id": "playback",
+      "wire": "binary",
+      "boot": 8,
+      "retained": 4,
+      "requests": 1
+    },
+    {
+      "id": "coach",
+      "wire": "line",
+      "boot": 7,
+      "retained": 5,
+      "requests": 2
+    }
+  ],
+  "parameters": {
+    "programs": {
+      "current": "p-serve",
+      "next": null
+    },
+    "slots": {
+      "backupFree": 1,
+      "windowEnd": 1600,
+      "directedUnits": 4
+    },
+    "policy": {
+      "sameActionMaxDelayMs": 400,
+      "slowNeedsAll": true
+    },
+    "requests": {
+      "at": 100,
+      "households": 2,
+      "nextStart": null,
+      "nextLatest": 2000
+    },
+    "audio": {
+      "freq": 16000,
+      "seqMod": 65536,
+      "legacyGroup": 3
+    }
+  },
+  "events": [
+    {
+      "at": 10,
+      "device": "coach",
+      "kind": "action",
+      "body": {
+        "station": "crop-2",
+        "program": "p-serve",
+        "name": "cut",
+        "startTick": 80,
+        "endTick": 300
+      }
+    },
+    {
+      "at": 15,
+      "device": "digital",
+      "kind": "audio",
+      "body": {
+        "sender": "L2",
+        "boot": 11,
+        "program": "p-serve",
+        "variant": "slow",
+        "seq": 54,
+        "duration": 120,
+        "codec": "pcm16",
+        "data": "AQIDBA=="
+      }
+    },
+    {
+      "at": 25,
+      "device": "bus-old",
+      "kind": "audio",
+      "body": {
+        "sender": "L1",
+        "boot": 4,
+        "program": "p-serve",
+        "variant": "dialect",
+        "seq": 65535,
+        "duration": 120,
+        "codec": "pcm16",
+        "data": "AQIDBA=="
+      }
+    },
+    {
+      "at": 30,
+      "device": "bus-old",
+      "kind": "audio",
+      "body": {
+        "sender": "L1",
+        "boot": 4,
+        "program": "p-serve",
+        "variant": "dialect",
+        "seq": 0,
+        "duration": 120,
+        "codec": "pcm16",
+        "data": "AQICBA=="
+      }
+    },
+    {
+      "at": 40,
+      "device": "coach",
+      "kind": "action",
+      "body": {
+        "station": "crop-2",
+        "program": "p-serve",
+        "name": "steam",
+        "startTick": 305,
+        "endTick": 640
+      }
+    },
+    {
+      "at": 50,
+      "device": "ear-cabinet",
+      "kind": "ear",
+      "body": {
+        "subscriber": "group-3",
+        "program": "p-serve",
+        "variant": "slow",
+        "boot": 9,
+        "locked": true,
+        "played": 1920,
+        "buffer": [1920, 3840]
+      }
+    },
+    {
+      "at": 60,
+      "device": "digital",
+      "kind": "audio",
+      "body": {
+        "sender": "L2",
+        "boot": 11,
+        "program": "p-serve",
+        "variant": "slow",
+        "seq": 55,
+        "duration": 120,
+        "codec": "pcm16",
+        "data": "AQUDCA=="
+      }
+    },
+    {
+      "at": 70,
+      "device": "playback",
+      "kind": "relay",
+      "body": {
+        "bank": "A",
+        "spare": 1,
+        "channel": "9",
+        "mode": "reserve"
+      }
+    },
+    {
+      "at": 80,
+      "device": "ear-cabinet",
+      "kind": "ear",
+      "body": {
+        "subscriber": "group-5",
+        "program": "p-serve",
+        "variant": "dialect",
+        "boot": 9,
+        "locked": false,
+        "played": 0,
+        "buffer": [0, 0]
+      }
+    }
+  ]
+}
